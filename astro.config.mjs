@@ -8,7 +8,7 @@ import sitemap from '@astrojs/sitemap';
 // sub-path (or onto a custom domain, see docs/setup.md) by changing `site`/`base`
 // here and nothing else.
 export default defineConfig({
-  site: 'https://creativedigitalgrowth.netlify.app',
+  site: 'https://localseohub.netlify.app',
   trailingSlash: 'always',
   integrations: [
     sitemap({

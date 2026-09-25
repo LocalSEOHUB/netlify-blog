@@ -278,16 +278,14 @@ main {
 }
 
 .brand .mark {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 2rem;
   height: 2rem;
+  padding: 0.2rem;
   border: 2px solid var(--text);
   border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--accent-contrast);
-  font-size: 0.95rem;
-  font-weight: 900;
+  background: var(--bg-subtle);
+  object-fit: contain;
   box-shadow: 3px 3px 0 var(--text);
 }
 

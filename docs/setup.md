@@ -8,8 +8,8 @@ project. The code is complete and builds clean locally, but nothing is live.
 
 | Step | Status |
 | --- | --- |
-| GitHub repository created under `CreativeDigitalGrowth` | ❌ not created |
-| Code pushed to `main` | ❌ blocked on the repo existing |
+| GitHub repository created under `LocalSEOHUB` | ✅ done |
+| Code pushed to `main` | ✅ done |
 | Netlify Git integration connected | ❌ not done |
 | Fine-grained PAT for the CMS | ❌ not created |
 | Giscus comments | ❌ not configured |
@@ -20,25 +20,25 @@ project. The code is complete and builds clean locally, but nothing is live.
 
 ## 0. Create and push the GitHub repository
 
-This repo is meant to live at `CreativeDigitalGrowth/netlify-blog`, alongside the
-sibling GitHub Pages and Cloudflare Pages blogs. The local git credentials
-(`mohiseen-aumni`) are a **collaborator** on that account's existing repos, not an
-admin — collaborator access cannot create a *new* repository there. So this one step
-needs the `CreativeDigitalGrowth` account itself:
-
-1. Signed in as `CreativeDigitalGrowth`, create a new **public**, **empty** repository
-   named `netlify-blog` at <https://github.com/new> — do not initialise it with a
-   README, `.gitignore` or licence; this project already has all three.
-2. Add `mohiseen-aumni` as a collaborator: **Settings → Collaborators → Add people**.
-   The invitation has to be accepted from the `mohiseen-aumni` side before it can push.
-3. Once accepted, push this working tree:
+This repo lives at `LocalSEOHUB/netlify-blog`. Local `gh`/git on this machine
+authenticates directly as `LocalSEOHUB` — the repository owner — so there is no
+collaborator/invitation step to worry about, unlike a setup where the pushing account
+only collaborates on someone else's org. This step is already done for the current
+checkout, via:
 
 ```bash
-cd "C:\Claude\netlify-blog"
+gh repo create LocalSEOHUB/netlify-blog --public --source=. --remote=origin
+git push -u origin main
+```
+
+To redo this from scratch elsewhere:
+
+```bash
+cd "C:\Claude\localseohub-netlify-blog"
 git init -b main
 git add -A
 git commit -m "Initial commit"
-git remote add origin https://github.com/CreativeDigitalGrowth/netlify-blog.git
+gh repo create LocalSEOHUB/netlify-blog --public --source=. --remote=origin
 git push -u origin main
 ```
 
@@ -50,16 +50,16 @@ that already exists on GitHub).
 
 1. Sign in at <https://app.netlify.com> with the account that should own this site.
 2. **Add new site → Import an existing project → Deploy with GitHub**, authorise
-   Netlify's GitHub App if prompted, and pick `CreativeDigitalGrowth/netlify-blog`.
+   Netlify's GitHub App if prompted, and pick `LocalSEOHUB/netlify-blog`.
 3. Netlify reads build settings from the committed [`netlify.toml`](../netlify.toml)
    automatically — build command `npm run build`, publish directory `dist`, Node 22.
    Nothing needs to be typed into the dashboard's build-settings form; leave it on
    "read from netlify.toml" if it asks.
 4. Deploy. Netlify assigns a random `<adjective-noun-nnnn>.netlify.app` subdomain by
    default. Change it to match the rest of this project: **Site configuration →
-   General → Site details → Change site name → `creativedigitalgrowth`**, which gives
+   General → Site details → Change site name → `localseohub`**, which gives
    the live URL used throughout this repo's docs and code:
-   <https://creativedigitalgrowth.netlify.app>. If that name is already taken (Netlify
+   <https://localseohub.netlify.app>. If that name is already taken (Netlify
    site names are global), pick another and update `site` in
    [`astro.config.mjs`](../astro.config.mjs), `site_url`/`display_url` in
    [`public/admin/config.yml`](../public/admin/config.yml) and
@@ -83,7 +83,7 @@ Two kinds of token work, and which one you can use depends on **who owns the rep
 
 | Field | Value |
 | --- | --- |
-| Resource owner | `CreativeDigitalGrowth` |
+| Resource owner | `LocalSEOHUB` |
 | Repository access | **Only select repositories → `netlify-blog`** |
 | Repository permissions → **Contents** | **Read and write** |
 | Repository permissions → Metadata | Read-only (added automatically) |
@@ -116,7 +116,7 @@ strictly tighter. Prefer fine-grained when the owner account is available to you
 
 Whichever you use, commits are authored by the account that issued the token.
 
-Then open <https://creativedigitalgrowth.netlify.app/admin/>, choose
+Then open <https://localseohub.netlify.app/admin/>, choose
 **"Sign In Using Access Token"** and paste it.
 
 > There is no "Sign In with GitHub" button on the login screen. It starts an OAuth flow
@@ -138,14 +138,14 @@ configured, post pages show a one-line notice instead of the widget — nothing 
 2. Open the **Discussions** tab and make sure a category exists. The default expected by
    `src/consts.ts` is **Announcements**; any category works as long as the names match.
 3. Install the app at <https://github.com/apps/giscus> and grant it access to
-   `CreativeDigitalGrowth/netlify-blog` **only**.
-4. Go to <https://giscus.app>, enter `CreativeDigitalGrowth/netlify-blog`, pick the
+   `LocalSEOHUB/netlify-blog` **only**.
+4. Go to <https://giscus.app>, enter `LocalSEOHUB/netlify-blog`, pick the
    category, and choose *Discussion title contains page pathname* for the mapping.
 5. Copy the generated `data-repo-id` and `data-category-id` into `src/consts.ts`:
 
 ```ts
 export const GISCUS = {
-  repo: 'CreativeDigitalGrowth/netlify-blog',
+  repo: 'LocalSEOHUB/netlify-blog',
   repoId: 'R_kg...',        // ← paste
   category: 'Announcements',
   categoryId: 'DIC_kw...',  // ← paste
